@@ -19,6 +19,7 @@ def build(root=ROOT):
     cases = read(root / "results/a8_cases.json")
     reviewed = read(root / "results/a8_reviewed.json")
     audit = read(root / "results/a8_evidence_audit.json")
+    decision = read(root / "results/a9.json")
     if not calibration["usable_at_90_percent"]:
         raise ValueError("code check calibration did not pass")
     if cases["answered_pairs"] != audit["counts"]["answered"]:
@@ -46,6 +47,10 @@ Calibration listed {calibration["advisories"]} unchanged advisories in {calibrat
 Among {cases["selected_pairs"]} changed advisory-package pairs with a fix-side boundary, control and linked commit, the instrument answered {cases["answered_pairs"]}. Its stored commit states independently reproduce those answers. {audit["counts"]["empty_evidence"]} pairs had no usable evidence and {audit["counts"]["inconclusive_evidence"]} had inconclusive evidence. A repeated generic line match was set to no answer, leaving {reviewed["reviewed"]["answered_pairs"]} answered pairs. In the seeded decision sample, {reviewed["sample"]["classes"]["real_correction"]} of {reviewed["sample"]["size"]} code answers support the later advisory answer; {reviewed["sample"]["classes"]["wrong_change"]} support the first.
 
 Code-line agreement is limited evidence. A fix can use different lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
+
+## Exploratory decision
+
+The fixed PyPI rule yields {decision["verdict"]}: {decision["flipped_advisories"]} advisories flipped, and {decision["sample_real_corrections"]}/{decision["sample_size"]} selected code answers support the later version. The check had no answer for {decision["no_answer_pairs"]}/{decision["selected_pairs"]} selected pairs ({percent(decision["no_answer_share"])}). npm and Maven remain untested.
 """
     (root / "README.md").write_text(text, encoding="utf-8")
     print(f"README.md {len(text.splitlines())} lines")

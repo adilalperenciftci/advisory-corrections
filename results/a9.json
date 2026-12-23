@@ -1,0 +1,34 @@
+{
+  "a6_sha256": "624b5fe3200df32d089fb37d31068705d03664f4b91cb9539730d52b910e02ac",
+  "a8_reviewed_sha256": "0628c770a3bb5a095847c0bd8328dd5f048e40e10f787c061a0018af0f0e8b96",
+  "answered_pairs": 58,
+  "check_sha256": "c781845f10c3c4a5295094bc56bc4dc457ce19ed071945dec9b7da1e11aa6690",
+  "flipped_advisories": 257,
+  "no_answer_by_direction": {
+    "false_alarm": {
+      "no_answer": 28,
+      "no_answer_share": 0.5957446808510638,
+      "pairs": 47
+    },
+    "missed": {
+      "no_answer": 35,
+      "no_answer_share": 0.47297297297297297,
+      "pairs": 74
+    }
+  },
+  "no_answer_pairs": 63,
+  "no_answer_share": 0.5206611570247934,
+  "rule": {
+    "go_flipped_min": 100,
+    "go_real_min": 24,
+    "required_sample": 30,
+    "stop_flipped_below": 40,
+    "stop_real_below": 15
+  },
+  "sample_real_corrections": 27,
+  "sample_size": 30,
+  "sample_wrong_changes": 3,
+  "scope": "exploratory PyPI only",
+  "selected_pairs": 121,
+  "verdict": "GO"
+}

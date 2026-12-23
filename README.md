@@ -17,3 +17,7 @@ Calibration listed 205 unchanged advisories in 159 packages. Of these, 181 had a
 Among 121 changed advisory-package pairs with a fix-side boundary, control and linked commit, the instrument answered 59. Its stored commit states independently reproduce those answers. 16 pairs had no usable evidence and 46 had inconclusive evidence. A repeated generic line match was set to no answer, leaving 58 answered pairs. In the seeded decision sample, 27 of 30 code answers support the later advisory answer; 3 support the first.
 
 Code-line agreement is limited evidence. A fix can use different lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
+
+## Exploratory decision
+
+The fixed PyPI rule yields GO: 257 advisories flipped, and 27/30 selected code answers support the later version. The check had no answer for 63/121 selected pairs (52.07%). npm and Maven remain untested.
