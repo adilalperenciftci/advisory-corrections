@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+cache/
+build/
+dist/
+g0/
+g1/
