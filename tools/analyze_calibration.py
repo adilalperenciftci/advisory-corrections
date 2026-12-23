@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from calibration import summarize_calibration
+from frozen import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,9 +19,7 @@ def build(root=ROOT):
         (root / "check.py").read_bytes()
     ).hexdigest()
     output = root / "results/a8_calibration.json"
-    output.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output, result)
     print(
         json.dumps(
             {

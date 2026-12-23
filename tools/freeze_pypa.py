@@ -7,17 +7,11 @@ import re
 import subprocess
 from pathlib import Path
 
-from frozen import content_sha256
+from frozen import content_sha256, write_json
 from tools.pin_sources import fetch_blobs
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "34d86a00a1325e2fd8686c5223100b085027bc21"
-
-
-def write_json(path, value):
-    path.write_text(
-        json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
 
 
 def prepare(source, scratch):

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from decision import RULE, decide
+from frozen import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,9 +56,7 @@ def build(root=ROOT):
         "a8_reviewed_sha256": hashlib.sha256(review_file.read_bytes()).hexdigest(),
         "check_sha256": review["check_sha256"],
     }
-    (root / "results/a9.json").write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(root / "results/a9.json", result)
     print(
         json.dumps(
             {

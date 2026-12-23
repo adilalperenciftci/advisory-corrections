@@ -7,15 +7,10 @@ import re
 import subprocess
 from pathlib import Path
 
+from frozen import write_json
+
 GITHUB = "2aa26424b391f0b77b978c3f34e23236e675d928"
 PYPA = "34d86a00a1325e2fd8686c5223100b085027bc21"
-
-
-def write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
 
 
 def json_line(value: object) -> bytes:

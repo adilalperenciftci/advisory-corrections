@@ -5,6 +5,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
+from frozen import write_json
 from review import apply_review, summarize_review
 from sampling import select_sample
 
@@ -89,13 +90,9 @@ def freeze(root, out):
         if key not in progress:
             raise ValueError(f"missing rejected case evidence: {key}")
         rejected_evidence.append(progress[key] | {"review_reason": item["reason"]})
-    (out / "a8-rejected-cases.json").write_text(
-        json.dumps(rejected_evidence, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(out / "a8-rejected-cases.json", rejected_evidence)
     rejection_file = root / "data/a8_review_rejections.json"
-    rejection_file.write_text(
-        json.dumps(rejections, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(rejection_file, rejections)
     sample_keys = [item["key"] for item in blind]
     manual_seed = 20261224
     manual_order = sample_keys.copy()
@@ -124,9 +121,7 @@ def freeze(root, out):
             for item in blind
         ],
     }
-    (root / "data/a8_review_manifest.json").write_text(
-        json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(root / "data/a8_review_manifest.json", manifest)
     return build(root)
 
 
@@ -186,9 +181,7 @@ def build(root):
             ],
         },
     }
-    (root / "results/a8_reviewed.json").write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(root / "results/a8_reviewed.json", result)
     print(
         json.dumps(
             {

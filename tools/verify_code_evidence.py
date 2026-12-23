@@ -4,6 +4,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from frozen import write_json
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -69,9 +71,7 @@ def verify(root=ROOT):
         "empty_evidence_packages": dict(sorted(empty_packages.items())),
         "evidence_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
     }
-    (root / "results/a8_evidence_audit.json").write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(root / "results/a8_evidence_audit.json", result)
     print(json.dumps(result, sort_keys=True))
 
 

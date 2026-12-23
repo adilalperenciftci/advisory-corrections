@@ -13,6 +13,7 @@ from packaging.version import Version
 
 import check
 from code_cases import summarize_case_results
+from frozen import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRESS = ROOT.parent / "a8-case-progress.jsonl"
@@ -170,9 +171,7 @@ def build_offline(root):
         }
     )
     output = root / "results/a8_cases.json"
-    output.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output, result)
     print(
         json.dumps(
             {

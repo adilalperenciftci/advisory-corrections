@@ -8,7 +8,7 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import PercentFormatter
 
 from estimates import aalen_johansen, age_breakdown, bootstrap_summary, curve_cases
-from frozen import content_sha256
+from frozen import content_sha256, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TICKS = [0, 180, 365, 730, 1095, 1460]
@@ -126,9 +126,7 @@ def build(root, output, figure):
         },
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output, result)
     return result
 
 

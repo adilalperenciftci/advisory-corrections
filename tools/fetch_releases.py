@@ -8,6 +8,7 @@ import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 
+from frozen import write_json
 from tools.pin_sources import final_pypi
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,9 +138,7 @@ def freeze(snapshot: Path, cache: Path) -> dict:
         "projects": manifest,
     }
     path = ROOT / "data/release_dates_manifest.json"
-    path.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(path, result)
     return result
 
 

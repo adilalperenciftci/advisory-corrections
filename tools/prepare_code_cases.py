@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from check import COMMIT, pick, stable
+from frozen import write_json
 from study import advisory_verdict
 from tools.build_first_last import load_inputs
 
@@ -152,9 +153,7 @@ def build(root=ROOT, cache=CACHE):
             item["status"] != "no_boundary_control" for item in cases
         ),
     }
-    (root / "data/a8_candidate_index.json").write_text(
-        json.dumps(index, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(root / "data/a8_candidate_index.json", index)
     print(
         json.dumps(
             {

@@ -1,5 +1,6 @@
 import gzip
 import hashlib
+import json
 from pathlib import Path
 
 
@@ -9,3 +10,10 @@ def content_sha256(path: Path) -> str:
     if path.suffix == ".gz":
         data = gzip.decompress(data)
     return hashlib.sha256(data).hexdigest()
+
+
+def write_json(path: Path, value) -> None:
+    """Write the same bytes on every system. Windows would end the lines with CRLF."""
+    text = json.dumps(value, sort_keys=True, indent=2) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")

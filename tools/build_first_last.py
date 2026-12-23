@@ -7,7 +7,7 @@ from pathlib import Path
 
 from packaging.version import InvalidVersion, Version
 
-from frozen import content_sha256
+from frozen import content_sha256, write_json
 from study import InvalidBound, canonical_name, compare_pair, package_parts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -234,9 +234,7 @@ def build(root: Path, output: Path) -> dict:
     if not pairs_file.exists() or gzip.decompress(pairs_file.read_bytes()) != lines:
         pairs_file.write_bytes(gzip.compress(lines, mtime=0))
     result["pairs_sha256"] = content_sha256(pairs_file)
-    (output / "first_last_counts.json").write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output / "first_last_counts.json", result)
     return result
 
 

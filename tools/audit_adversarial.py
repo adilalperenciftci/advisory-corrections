@@ -7,7 +7,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from frozen import content_sha256
+from frozen import content_sha256, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -127,9 +127,7 @@ def build(root=ROOT):
         }
     )
     output = root / "results/a11.json"
-    output.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output, result)
     print(
         json.dumps(
             {

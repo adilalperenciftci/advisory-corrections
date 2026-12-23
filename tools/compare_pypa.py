@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from frozen import content_sha256
+from frozen import content_sha256, write_json
 from pypa_compare import classify_record, find_matches
 from study import canonical_name
 from tools.build_first_last import load_inputs
@@ -129,9 +129,7 @@ def build(root=ROOT, output=None):
         "cases": cases,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
-    )
+    write_json(output, result)
     print(
         json.dumps(
             {
