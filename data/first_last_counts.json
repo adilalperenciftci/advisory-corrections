@@ -1,0 +1,142 @@
+{
+  "all": {
+    "advisories": 6692,
+    "advisory_outcomes": {
+      "both": 11,
+      "false_alarm": 131,
+      "missed": 115,
+      "none": 6435
+    },
+    "flipped_advisories": 257,
+    "flipped_packages": 138,
+    "flipped_pairs": 267,
+    "pair_outcomes": {
+      "both": 9,
+      "false_alarm": 139,
+      "missed": 119,
+      "none": 7532
+    },
+    "pairs": 7799
+  },
+  "bulk_commits": {},
+  "cohort_start": "2022-03-01T00:00:00Z",
+  "cutoff_timestamp": 1797980188,
+  "delete_readd_pairs": 2145,
+  "final_pypi_advisories": 7111,
+  "final_pypi_pairs": 8224,
+  "flipped_advisories": 257,
+  "flipped_packages": 138,
+  "input_sha256": {
+    "blobs.jsonl.gz": "ffde1b3dc239f0abfcde7634f75c9603aa3b71cf1bab7064588f2e2a2af3dcc3",
+    "history_events.jsonl.gz": "1bea9c008711fba9c72064c687fe9725985fdb2c1fde804068eb499ecc21131c",
+    "release_dates.json.gz": "456c25c4388205c73d9981b8491f03848822cc3334ea393664af3d408199a58e"
+  },
+  "invalid_bounds": [
+    {
+      "bounds": [
+        "2024-07-03"
+      ],
+      "id": "GHSA-22fp-mf44-f2mq"
+    },
+    {
+      "bounds": [
+        "0.9-stable"
+      ],
+      "id": "GHSA-6vhp-hp77-6w52"
+    },
+    {
+      "bounds": [
+        "4.6.0.stable11"
+      ],
+      "id": "GHSA-75jv-vfxf-3865"
+    },
+    {
+      "bounds": [
+        "2.5-5.1rc1"
+      ],
+      "id": "GHSA-8g72-gq68-6gqh"
+    },
+    {
+      "bounds": [
+        "7.2.0-12.1"
+      ],
+      "id": "GHSA-hvxr-2fvv-c3wq"
+    },
+    {
+      "bounds": [
+        "0.7.11p3"
+      ],
+      "id": "GHSA-jqqh-999x-w26w"
+    },
+    {
+      "bounds": [
+        "0.7.11p3"
+      ],
+      "id": "GHSA-mj3x-wprp-mvj9"
+    },
+    {
+      "bounds": [
+        "0.8.3ubuntu7.5"
+      ],
+      "id": "GHSA-pj65-3pf6-c5q4"
+    },
+    {
+      "bounds": [
+        "2.5-5.1rc1"
+      ],
+      "id": "GHSA-qc57-h2f7-p4hx"
+    },
+    {
+      "bounds": [
+        "1.9.0ubuntu1.2"
+      ],
+      "id": "GHSA-rp8m-h266-53jh"
+    },
+    {
+      "bounds": [
+        "5.8.4-stable"
+      ],
+      "id": "GHSA-vj87-jj27-4h9c"
+    }
+  ],
+  "invalid_release_names": 68,
+  "known_empty_release_keys": 1007,
+  "missing_explicit_release_versions": 58,
+  "missing_projects": 14,
+  "newer_eligible_advisories": 5766,
+  "newer_flipped_advisories": 188,
+  "newer_pypi_advisories": 6138,
+  "pairs_sha256": "a12a2c42263a6761a692312789aa3a5e3ff86be46820c8e749ef8f7e0f0eda71",
+  "reverted_within_7_days_pairs": 1,
+  "source_pin": "2aa26424b391f0b77b978c3f34e23236e675d928",
+  "status_counts": {
+    "cwe_excluded": 6,
+    "eligible": 7799,
+    "invalid_advisory": 12,
+    "missing_releases": 22,
+    "no_prior_releases": 86,
+    "no_range": 26,
+    "withdrawn": 273
+  },
+  "whole_package_added_pairs": 195,
+  "whole_package_removed_pairs": 42,
+  "without_bulk": {
+    "advisories": 6692,
+    "advisory_outcomes": {
+      "both": 11,
+      "false_alarm": 131,
+      "missed": 115,
+      "none": 6435
+    },
+    "flipped_advisories": 257,
+    "flipped_packages": 138,
+    "flipped_pairs": 267,
+    "pair_outcomes": {
+      "both": 9,
+      "false_alarm": 139,
+      "missed": 119,
+      "none": 7532
+    },
+    "pairs": 7799
+  }
+}

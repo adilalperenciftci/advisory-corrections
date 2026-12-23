@@ -1,0 +1,8 @@
+{
+  "github_cutoff_timestamp": 1797980188,
+  "github_pin": "2aa26424b391f0b77b978c3f34e23236e675d928",
+  "cohort_start": "2022-03-01T00:00:00Z",
+  "bootstrap_seed": 20261223,
+  "bootstrap_iterations": 10000,
+  "sample_seed": 20261223
+}
