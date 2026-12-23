@@ -1,0 +1,25 @@
+{
+  "frozen_sha256": {
+    "blobs.jsonl.gz": "ffde1b3dc239f0abfcde7634f75c9603aa3b71cf1bab7064588f2e2a2af3dcc3",
+    "history_events.jsonl.gz": "1bea9c008711fba9c72064c687fe9725985fdb2c1fde804068eb499ecc21131c"
+  },
+  "history": {
+    "advisories": 38846,
+    "commits": 35708,
+    "file_changes": 145180
+  },
+  "pins": {
+    "github": "2aa26424b391f0b77b978c3f34e23236e675d928",
+    "pypa": "34d86a00a1325e2fd8686c5223100b085027bc21"
+  },
+  "pypi_at_pin": {
+    "advisories": 7111,
+    "packages": 1609
+  },
+  "pypi_history": {
+    "revisions": 23975,
+    "unique_blobs": 22434,
+    "verified_blobs": 22434
+  },
+  "raw_log_sha256": "6e72aa1dfb03e291c0da9d78029db7b49f177d561e52deda1ea1da037f215caa"
+}
