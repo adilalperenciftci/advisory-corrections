@@ -1,0 +1,110 @@
+{
+  "accuracy": 0.9625468164794008,
+  "advisories": 205,
+  "answer_opportunities": 362,
+  "answers": 267,
+  "by_answer": {
+    "affected": {
+      "accuracy": 0.9923076923076923,
+      "answers": 130,
+      "ci95": [
+        0.9577145601364474,
+        0.9986408257644204
+      ],
+      "correct": 129
+    },
+    "safe": {
+      "accuracy": 0.9343065693430657,
+      "answers": 137,
+      "ci95": [
+        0.879865004801234,
+        0.9650566609953366
+      ],
+      "correct": 128
+    }
+  },
+  "check_sha256": "c781845f10c3c4a5295094bc56bc4dc457ce19ed071945dec9b7da1e11aa6690",
+  "ci95": [
+    0.9324414947880852,
+    0.9795311443916574
+  ],
+  "correct": 257,
+  "eligible_advisories": 181,
+  "no_answer": 95,
+  "no_answer_share": 0.26243093922651933,
+  "packages": 159,
+  "raw_sha256": "1c521d28c29a20a90ab45896f5b4c3804af9d23faec7f206f6900c03fe293bf3",
+  "usable_at_90_percent": true,
+  "wrong": [
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-34mr-6q8x-g9r6",
+      "package": "mindsdb",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-4cfr-gjfx-fj3x",
+      "package": "cobbler",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-64x5-55rw-9974",
+      "package": "jupyter-server",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-6j58-grhv-2769",
+      "package": "ansible-runner",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-6m9g-jr8c-cqw3",
+      "package": "aioxmpp",
+      "release": "last_affected"
+    },
+    {
+      "answer": "affected",
+      "expected": "safe",
+      "id": "GHSA-8jxq-75rw-fhj9",
+      "package": "eve",
+      "release": "first_fixed"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-crhp-7c74-cg4c",
+      "package": "mindsdb",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-h384-ph77-3699",
+      "package": "weixin-python",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-hc37-84v3-8gmq",
+      "package": "ubi-reader",
+      "release": "last_affected"
+    },
+    {
+      "answer": "safe",
+      "expected": "affected",
+      "id": "GHSA-pjx4-3f3p-29v3",
+      "package": "django-ucamlookup",
+      "release": "last_affected"
+    }
+  ]
+}
