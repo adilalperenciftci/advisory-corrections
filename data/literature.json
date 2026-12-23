@@ -5,17 +5,17 @@
     "url": "https://arxiv.org/abs/2602.06009",
     "pdf_sha256": "e63b4707315d749f190fee13433302b28de0864280c679462f449eb30ab49aa1",
     "sections_read": "Abstract; Mining Methodology and Goals; Empirical Characterization",
-    "measured": "The frequency and timing of GitHub advisory review, including fast and slow review paths, in a broad GHSA corpus.",
-    "comparison": "It models whether and when an advisory is reviewed, not first-to-later affected-version verdict changes."
+    "measured": "How often and how fast GitHub reviews advisories.",
+    "comparison": "It doesn't look at edits to the affected versions after that."
   },
   {
     "arxiv_id": "2604.21111",
     "title": "A Ground-Truth-Based Evaluation of Vulnerability Detection Across Multiple Ecosystems",
     "url": "https://arxiv.org/abs/2604.21111",
     "pdf_sha256": "a0c93a1c41137c88e613d975731c81801c837410bc0d6c745f4e22cdaa52ea0b",
-    "sections_read": "Abstract; Ground-Truth Dataset Construction; Evaluation Methodology",
-    "measured": "Vulnerability detector outputs against a curated OSV-derived package-version snapshot across several ecosystems.",
-    "comparison": "It treats evolving advisory data as a snapshot limitation, but does not measure first-to-later range corrections for releases already present at publication."
+    "sections_read": "Abstract; Ground-Truth Dataset Construction; Evaluation Methodology; Appendix on two ground-truth snapshots",
+    "measured": "How well scanners match an OSV snapshot across ecosystems.",
+    "comparison": "An appendix compares it with a second snapshot 13 days later, but not the edits to the ranges."
   },
   {
     "arxiv_id": "2612.06042",
@@ -23,7 +23,7 @@
     "url": "https://arxiv.org/abs/2612.06042",
     "pdf_sha256": "0b3b23f32de10600220cb70825404c7515924cc149f627ab54a9a3a82b09ea75",
     "sections_read": "Abstract; RQ4 method; RQ4 results",
-    "measured": "The explanation, cross-supplier consistency, checkability, update timestamps and withdrawal of VEX claims in three Linux supplier feeds.",
-    "comparison": "Its time analysis studies regeneration dates and deletions; the paper explicitly says it did not analyze CSAF revision histories. It does not estimate GHSA range-verdict corrections."
+    "measured": "How three Linux vendors explain and withdraw \"not affected\" statements in VEX files.",
+    "comparison": "It doesn't analyze the revision histories."
   }
 ]

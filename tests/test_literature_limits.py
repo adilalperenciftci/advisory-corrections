@@ -23,7 +23,8 @@ class LiteratureLimitsTest(unittest.TestCase):
         for arxiv_id in ("2604.21111", "2602.06009", "2612.06042"):
             self.assertIn(f"https://arxiv.org/abs/{arxiv_id}", readme)
         for claim in (
-            "we did not find a prior measurement",
+            "https://doi.org/10.1016/j.cose.2026.105277",
+            "30 of 4,130",
             "lower bound",
             "different source lines",
             "still be vulnerable",
