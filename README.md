@@ -16,8 +16,22 @@ Calibration listed 205 unchanged advisories in 159 packages. Of these, 181 had a
 
 Among 121 changed advisory-package pairs with a fix-side boundary, control and linked commit, the instrument answered 59. Its stored commit states independently reproduce those answers. 16 pairs had no usable evidence and 46 had inconclusive evidence. A repeated generic line match was set to no answer, leaving 58 answered pairs. In the seeded decision sample, 27 of 30 code answers support the later advisory answer; 3 support the first.
 
-Code-line agreement is limited evidence. A fix can use different lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
+Code-line agreement is limited evidence. A fix can be present in different source lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
 
 ## Exploratory decision
 
 The fixed PyPI rule yields GO: 257 advisories flipped, and 27/30 selected code answers support the later version. The check had no answer for 63/121 selected pairs (52.07%). npm and Maven remain untested.
+
+## Stress checks and limits
+
+The [adversarial checks](ADVERSARIAL.md) compare an independent frozen-source recount with the headline. The largest project, ansible, has 25 of 257 flipped advisory IDs. Omitting it leaves 232/6626 (3.50%). The largest verdict-changing commit touched 7 advisory IDs, below the preset bulk threshold. The frozen PyPI response has 1007 empty version keys and 14 unavailable project endpoints; the number of fully deleted releases is unknown.
+
+Observed corrections are a lower bound on errors visible through later revisions: an unchanged advisory may simply never be checked. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
+
+## Closest work read
+
+- [Characterizing and Modeling the GitHub Security Advisories Review Pipeline](https://arxiv.org/abs/2602.06009): The frequency and timing of GitHub advisory review, including fast and slow review paths, in a broad GHSA corpus. It models whether and when an advisory is reviewed, not first-to-later affected-version verdict changes.
+- [A Ground-Truth-Based Evaluation of Vulnerability Detection Across Multiple Ecosystems](https://arxiv.org/abs/2604.21111): Vulnerability detector outputs against a curated OSV-derived package-version snapshot across several ecosystems. It treats evolving advisory data as a snapshot limitation, but does not measure first-to-later range corrections for releases already present at publication.
+- [Not Affected, Says Who? An Empirical Study of the Transparency and Verifiability of Vulnerability Exploitability eXchange (VEX) Claims](https://arxiv.org/abs/2612.06042): The explanation, cross-supplier consistency, checkability, update timestamps and withdrawal of VEX claims in three Linux supplier feeds. Its time analysis studies regeneration dates and deletions; the paper explicitly says it did not analyze CSAF revision histories. It does not estimate GHSA range-verdict corrections.
+
+Among these works, we did not find a prior measurement of first-to-later GHSA affected-version verdict changes for PyPI releases already present when the advisory appeared. This is a bounded comparison with these papers, not a priority claim.

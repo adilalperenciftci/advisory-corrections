@@ -20,14 +20,23 @@ def build(root=ROOT):
     reviewed = read(root / "results/a8_reviewed.json")
     audit = read(root / "results/a8_evidence_audit.json")
     decision = read(root / "results/a9.json")
+    adversarial = read(root / "results/a11.json")
+    literature = read(root / "data/literature.json")
     if not calibration["usable_at_90_percent"]:
         raise ValueError("code check calibration did not pass")
     if cases["answered_pairs"] != audit["counts"]["answered"]:
         raise ValueError("case evidence audit mismatch")
+    if adversarial["flipped_advisories"] != decision["flipped_advisories"]:
+        raise ValueError("adversarial recount mismatch")
     advisories = estimate["all"]["advisories"]
     rate = advisories["metrics"]["any"]
     affected = calibration["by_answer"]["affected"]
     safe = calibration["by_answer"]["safe"]
+    top = adversarial["top_project"]
+    related = "\n".join(
+        f"- [{item['title']}]({item['url']}): {item['measured']} {item['comparison']}"
+        for item in literature
+    )
     text = f"""# Advisory corrections
 
 This is an exploratory measurement of revisions to published PyPI advisories. The protocol was committed before the analysis. The earlier PyPI looks and their counts are disclosed in [PROTOCOL.md](PROTOCOL.md). npm and Maven are reserved for later confirmation.
@@ -46,11 +55,23 @@ Calibration listed {calibration["advisories"]} unchanged advisories in {calibrat
 
 Among {cases["selected_pairs"]} changed advisory-package pairs with a fix-side boundary, control and linked commit, the instrument answered {cases["answered_pairs"]}. Its stored commit states independently reproduce those answers. {audit["counts"]["empty_evidence"]} pairs had no usable evidence and {audit["counts"]["inconclusive_evidence"]} had inconclusive evidence. A repeated generic line match was set to no answer, leaving {reviewed["reviewed"]["answered_pairs"]} answered pairs. In the seeded decision sample, {reviewed["sample"]["classes"]["real_correction"]} of {reviewed["sample"]["size"]} code answers support the later advisory answer; {reviewed["sample"]["classes"]["wrong_change"]} support the first.
 
-Code-line agreement is limited evidence. A fix can use different lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
+Code-line agreement is limited evidence. A fix can be present in different source lines, and a release containing fix lines can still be vulnerable. The code check covers only fix-side changes with a linked fix commit. All package archives were read as files, with no package code executed.
 
 ## Exploratory decision
 
 The fixed PyPI rule yields {decision["verdict"]}: {decision["flipped_advisories"]} advisories flipped, and {decision["sample_real_corrections"]}/{decision["sample_size"]} selected code answers support the later version. The check had no answer for {decision["no_answer_pairs"]}/{decision["selected_pairs"]} selected pairs ({percent(decision["no_answer_share"])}). npm and Maven remain untested.
+
+## Stress checks and limits
+
+The [adversarial checks](ADVERSARIAL.md) compare an independent frozen-source recount with the headline. The largest project, {top["name"]}, has {top["flipped_advisories"]} of {adversarial["flipped_advisories"]} flipped advisory IDs. Omitting it leaves {top["without_top_flipped"]}/{top["without_top_eligible"]} ({percent(top["without_top_share"])}). The largest verdict-changing commit touched {adversarial["largest_commit_advisories"]} advisory IDs, below the preset bulk threshold. The frozen PyPI response has {adversarial["known_empty_release_keys"]} empty version keys and {adversarial["missing_projects"]} unavailable project endpoints; the number of fully deleted releases is unknown.
+
+Observed corrections are a lower bound on errors visible through later revisions: an unchanged advisory may simply never be checked. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
+
+## Closest work read
+
+{related}
+
+Among these works, we did not find a prior measurement of first-to-later GHSA affected-version verdict changes for PyPI releases already present when the advisory appeared. This is a bounded comparison with these papers, not a priority claim.
 """
     (root / "README.md").write_text(text, encoding="utf-8")
     print(f"README.md {len(text.splitlines())} lines")
