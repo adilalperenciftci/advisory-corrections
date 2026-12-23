@@ -1,0 +1,54 @@
+{
+  "bulk_commits": {},
+  "eligible_advisories": 6692,
+  "eligible_pairs": 7799,
+  "flipped_advisories": 257,
+  "flipped_pairs": 267,
+  "flipped_projects": 138,
+  "fully_deleted_release_count": null,
+  "independent": {
+    "flipped_advisories": 257,
+    "flipped_packages": 138,
+    "invalid_advisories": [
+      "GHSA-22fp-mf44-f2mq",
+      "GHSA-6vhp-hp77-6w52",
+      "GHSA-75jv-vfxf-3865",
+      "GHSA-8g72-gq68-6gqh",
+      "GHSA-hvxr-2fvv-c3wq",
+      "GHSA-jqqh-999x-w26w",
+      "GHSA-mj3x-wprp-mvj9",
+      "GHSA-pj65-3pf6-c5q4",
+      "GHSA-qc57-h2f7-p4hx",
+      "GHSA-rp8m-h266-53jh",
+      "GHSA-vj87-jj27-4h9c"
+    ],
+    "newer_flipped_advisories": 188,
+    "newer_pypi_advisories": 6138
+  },
+  "input_sha256": {
+    "first_last_counts.json": "535ae147c5d4f467a0e0d7c724c566414e3ccfe9f6615ddac9a1f0fd6206e8ee",
+    "first_last_pairs.jsonl.gz": "a12a2c42263a6761a692312789aa3a5e3ff86be46820c8e749ef8f7e0f0eda71"
+  },
+  "known_empty_release_keys": 1007,
+  "largest_commit_advisories": 7,
+  "missing_projects": 14,
+  "normalized_release_projects": 1609,
+  "top_five_flipped_advisories": 66,
+  "top_five_project_names": [
+    "ansible",
+    "django",
+    "langchain",
+    "open-webui",
+    "pillow"
+  ],
+  "top_project": {
+    "flipped_advisories": 25,
+    "name": "ansible",
+    "share_of_flipped_advisories": 0.09727626459143969,
+    "without_top_eligible": 6626,
+    "without_top_flipped": 232,
+    "without_top_share": 0.03501358285541805
+  },
+  "whole_package_added_pairs": 195,
+  "whole_package_removed_pairs": 42
+}

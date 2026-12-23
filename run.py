@@ -10,6 +10,7 @@ from manual_compare import compare
 
 def rebuild(root: Path, out: Path) -> None:
     from tools.analyze_calibration import build as build_calibration
+    from tools.audit_adversarial import build as build_adversarial
     from tools.build_first_last import build as build_pairs
     from tools.compare_pypa import build as build_pypa
     from tools.estimate import build as build_estimates
@@ -45,6 +46,7 @@ def rebuild(root: Path, out: Path) -> None:
     verify_evidence(root)
     build_review(root)
     build_decision(root)
+    build_adversarial(root)
     build_readme(root)
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(figure, out / figure.name)
