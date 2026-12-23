@@ -1787,10 +1787,9 @@
     ]
   },
   "cutoff_timestamp": 1797980188,
-  "figure_sha256": "4fef279db33692bd5d560afb985c99ce03c6343c976faabcb01440bcd749d664",
   "input_sha256": {
-    "first_last_pairs.jsonl.gz": "a12a2c42263a6761a692312789aa3a5e3ff86be46820c8e749ef8f7e0f0eda71",
-    "release_dates.json.gz": "456c25c4388205c73d9981b8491f03848822cc3334ea393664af3d408199a58e"
+    "first_last_pairs.jsonl.gz": "3900e55ed128d568c0b5e29444abbb9ba544add8106fd0806fc98443d231d687",
+    "release_dates.json.gz": "aca9ba389a3c678a3939962943e0cdcf8f40481bef43102a6c150af5623822e1"
   },
   "source_pin": "2aa26424b391f0b77b978c3f34e23236e675d928",
   "without_bulk": {
