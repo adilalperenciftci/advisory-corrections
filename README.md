@@ -4,7 +4,7 @@ This is an exploratory measurement of revisions to published PyPI advisories. Th
 
 ## Data and verdicts
 
-GitHub advisory-database is pinned at `2aa26424b391f0b77b978c3f34e23236e675d928`. PyPA advisory-database is pinned at `34d86a00a1325e2fd8686c5223100b085027bc21`. The main result tests stable PEP 440 releases uploaded by the advisory's first relevant publication time. It applies OSV version and range rules to the first and last relevant advisory states. A delete followed by a re-add is not a correction. Withdrawn advisories and invalid version bounds are tracked separately.
+GitHub advisory-database is pinned at `2aa26424b391f0b77b978c3f34e23236e675d928`. PyPA advisory-database is pinned at `34d86a00a1325e2fd8686c5223100b085027bc21`. The main result tests stable PEP 440 releases uploaded by t0, the first main-branch github-reviewed state with a range for the package. That time may differ from publication time. It applies OSV version and range rules to the first and last relevant advisory states. A delete followed by a re-add is not a correction. Withdrawn advisories and invalid version bounds are tracked separately.
 
 257 of 6692 eligible advisory IDs changed an answer for an existing release (3.84%; 95% package-bootstrap interval 2.96% to 4.91%). The time curve is exploratory and treats withdrawal as a competing event. The [frozen inputs](data/) and [results](results/) are included in the repository.
 
@@ -26,7 +26,7 @@ The fixed PyPI rule yields GO: 257 advisories flipped, and 27/30 selected code a
 
 The [adversarial checks](ADVERSARIAL.md) compare an independent frozen-source recount with the headline. The largest project, ansible, has 25 of 257 flipped advisory IDs. Omitting it leaves 232/6626 (3.50%). The largest verdict-changing commit touched 7 advisory IDs, below the preset bulk threshold. The frozen PyPI response has 1007 empty version keys and 14 unavailable project endpoints; the number of fully deleted releases is unknown.
 
-Observed corrections are a lower bound on errors visible through later revisions: an unchanged advisory may simply never be checked. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
+Observed corrections supported by code evidence are a lower bound on errors that could be found through later review; advisories that were never rechecked may still be wrong. A changed verdict is not automatically a correct fix. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
 
 ## Closest work read
 

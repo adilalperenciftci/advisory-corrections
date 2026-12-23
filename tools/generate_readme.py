@@ -43,7 +43,7 @@ This is an exploratory measurement of revisions to published PyPI advisories. Th
 
 ## Data and verdicts
 
-GitHub advisory-database is pinned at `{source["pins"]["github"]}`. PyPA advisory-database is pinned at `{source["pins"]["pypa"]}`. The main result tests stable PEP 440 releases uploaded by the advisory's first relevant publication time. It applies OSV version and range rules to the first and last relevant advisory states. A delete followed by a re-add is not a correction. Withdrawn advisories and invalid version bounds are tracked separately.
+GitHub advisory-database is pinned at `{source["pins"]["github"]}`. PyPA advisory-database is pinned at `{source["pins"]["pypa"]}`. The main result tests stable PEP 440 releases uploaded by t0, the first main-branch github-reviewed state with a range for the package. That time may differ from publication time. It applies OSV version and range rules to the first and last relevant advisory states. A delete followed by a re-add is not a correction. Withdrawn advisories and invalid version bounds are tracked separately.
 
 {rate["count"]} of {advisories["denominator"]} eligible advisory IDs changed an answer for an existing release ({percent(rate["share"])}; 95% package-bootstrap interval {percent(rate["ci95"][0])} to {percent(rate["ci95"][1])}). The time curve is exploratory and treats withdrawal as a competing event. The [frozen inputs](data/) and [results](results/) are included in the repository.
 
@@ -65,7 +65,7 @@ The fixed PyPI rule yields {decision["verdict"]}: {decision["flipped_advisories"
 
 The [adversarial checks](ADVERSARIAL.md) compare an independent frozen-source recount with the headline. The largest project, {top["name"]}, has {top["flipped_advisories"]} of {adversarial["flipped_advisories"]} flipped advisory IDs. Omitting it leaves {top["without_top_flipped"]}/{top["without_top_eligible"]} ({percent(top["without_top_share"])}). The largest verdict-changing commit touched {adversarial["largest_commit_advisories"]} advisory IDs, below the preset bulk threshold. The frozen PyPI response has {adversarial["known_empty_release_keys"]} empty version keys and {adversarial["missing_projects"]} unavailable project endpoints; the number of fully deleted releases is unknown.
 
-Observed corrections are a lower bound on errors visible through later revisions: an unchanged advisory may simply never be checked. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
+Observed corrections supported by code evidence are a lower bound on errors that could be found through later review; advisories that were never rechecked may still be wrong. A changed verdict is not automatically a correct fix. Popular packages may be checked more often. The main estimate uses a single GitHub-reviewed database and one curation process. The PyPA comparison can share source records, so it is not independent confirmation. The code check covers only fix-side changes with a linked fix commit; it cannot settle every changed range.
 
 ## Closest work read
 
