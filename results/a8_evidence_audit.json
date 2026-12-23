@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "answered": 59,
+    "empty_evidence": 16,
+    "inconclusive_evidence": 46
+  },
+  "empty_evidence_packages": {
+    "ansible": 14,
+    "langflow-base": 1,
+    "pyspark": 1
+  },
+  "evidence_sha256": "27f45f14601070fdf5b91c9e20b224324a081889fe534fcca9b226b16efb36d5",
+  "selected": 121
+}

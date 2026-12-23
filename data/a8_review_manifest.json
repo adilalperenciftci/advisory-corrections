@@ -1,0 +1,282 @@
+{
+  "blind_evidence_sha256": "596639a7ebdd9d1b244692b76c736e980f47722e3824839f066d34a12796ab90",
+  "manual_order": [
+    "GHSA-7m8f-hgjq-8gc9|aiosend",
+    "GHSA-4qq5-mxxx-m6gg|mlflow",
+    "GHSA-2j23-fwqm-mgwr|keystone",
+    "GHSA-9hxf-ppjv-w6rq|grpcio",
+    "GHSA-4g62-mfwx-4q48|slixmpp",
+    "GHSA-p3xv-97g8-4wmj|python-swiftclient",
+    "GHSA-x7m3-jprg-wc5g|gevent",
+    "GHSA-2vj5-px25-gjrp|pytorch-lightning",
+    "GHSA-65xw-pcqw-hjrh|apache-airflow",
+    "GHSA-9fq2-x9r6-wfmf|numpy",
+    "GHSA-95mg-jgfx-54v9|apache-superset",
+    "GHSA-7cwg-2575-3546|trytond",
+    "GHSA-f865-m6cq-j9vx|mpmath",
+    "GHSA-2qmj-7962-cjq8|langchain",
+    "GHSA-83pv-qr33-2vcf|litestar",
+    "GHSA-83pv-qr33-2vcf|starlite",
+    "GHSA-469j-vmhf-r6v7|nltk",
+    "GHSA-m42m-m8cr-8m58|langchain-text-splitters",
+    "GHSA-c336-7962-wfj2|distributed",
+    "GHSA-5v9m-57mq-qc75|open-webui",
+    "GHSA-qcj3-h27m-mp9x|octavia",
+    "GHSA-43qf-4rqw-9q2g|flask-cors",
+    "GHSA-xmw7-848p-p95w|knowledge-repo",
+    "GHSA-3jp2-3mrg-2vxc|oauthlib",
+    "GHSA-89gg-p5r5-q6r4|monai",
+    "GHSA-x634-34m9-96mp|neutron",
+    "GHSA-hmj8-5xmh-5573|libp2p",
+    "GHSA-8vj2-vxx3-667w|pillow",
+    "GHSA-f8q4-jwww-x3wv|paramiko",
+    "GHSA-443j-6p7g-6v4w|mistral"
+  ],
+  "manual_seed": 20261224,
+  "raw_cases_sha256": "5507c3acbd21ff81f79ab09c95c440f38f3854e2b3be1a7a27e136906f2c4058",
+  "rejected_evidence_sha256": "27c6fde4511c6dfadea7afc815b6f3b266c791ec3a1cb9ba731e15bf53f9e549",
+  "rejections_sha256": "377e5f43499e84af1253db34bffaf0da4fc56b1bfa084e3be2e04e6a9c38177b",
+  "sample_cases": [
+    {
+      "archive_sha256": "6ccb38d16d6b72bbc156c1c3f192bc435bfcc3c2bc864b2df1eb9b2d97b2403c",
+      "commit_url": "https://github.com/corydolphin/flask-cors/commit/eb39516a3c96b90d0ae5f51293972395ec3ef358",
+      "diff_sha256": "38dd7d312d56e1b2cd2cd028874fa5a0da229df48c939f040f3f38a214317579",
+      "evidence_sha256": "f35f4cf102edbbd1996702159d277d783d4ee050ebba93d29b598ae7f3cf0f3b",
+      "key": "GHSA-43qf-4rqw-9q2g|flask-cors",
+      "release_url": "https://files.pythonhosted.org/packages/32/d8/667bd90d1ee41c96e938bafe81052494e70b7abd9498c4a0215c103b9667/flask_cors-5.0.1.tar.gz"
+    },
+    {
+      "archive_sha256": "bebc3cf67084a15f495fc859c7d557fcfc52e77f4465144802dba9240735ac16",
+      "commit_url": "https://github.com/litestar-org/litestar/commit/57e706e7effdc182fc9a2af5981bc88afb21851b",
+      "diff_sha256": "eadb6ec1357798b17da9c3fed89f0d2b4b26cef15a0becbf701dfd1dc4ed7894",
+      "evidence_sha256": "bfe9304d916d0154318009bbfbdc2f517adcf29be87213741cda9a2ddc570963",
+      "key": "GHSA-83pv-qr33-2vcf|litestar",
+      "release_url": "https://files.pythonhosted.org/packages/e9/7f/d8ea961b7ec533ec1d5dd7db36808a4e432f3a860e2eb0e34a6409a8cf93/litestar-2.7.2.tar.gz"
+    },
+    {
+      "archive_sha256": "5cee6749f4631d6b19ce11e30aad78331185e7e7a1e0aee986f5887e471c1fe8",
+      "commit_url": "https://github.com/openstack/keystone/commit/17947516b0095c51da5cff94771247f2e7c44ee6",
+      "diff_sha256": "8244c9bcfeba8308a4aa99278a9f1472d97c50ca2624aaefa58b888989637c8a",
+      "evidence_sha256": "a263961c30d5ddc9b5b9ed62fc5c0fe98fd430a37ca5c94a570926bb5fd59487",
+      "key": "GHSA-2j23-fwqm-mgwr|keystone",
+      "release_url": "https://files.pythonhosted.org/packages/e6/8b/db56f7c7f3d419fe30a8057ff954de352fc285982bb65ad9d5fe4183fdb1/keystone-16.0.1.tar.gz"
+    },
+    {
+      "archive_sha256": "faf0386f6aa7fd85b669f61d44dfffe89e4ce206848a61d2cb8ca24273062ade",
+      "commit_url": "https://github.com/openstack/mistral/commit/eac23d9e774f658f9d4743c99aa2743eb104c3f9",
+      "diff_sha256": "5f5f72860e0a4cc0270bf60c66f2de0bb6139c0e172c45347fb034c47fc06af5",
+      "evidence_sha256": "e598f05e64a0852aa586d9b526486b9c02d88aa595aa8f54065909e08a0e2127",
+      "key": "GHSA-443j-6p7g-6v4w|mistral",
+      "release_url": "https://files.pythonhosted.org/packages/2c/2e/f5009f6e02ce394ccb34e6b599f4f73601f6f9bb78f0c01211a8aa3a464c/mistral-9.1.0.tar.gz"
+    },
+    {
+      "archive_sha256": "8335e1a0aff8927d515b01e49faed5d0ee93eea2b3dea499405a948c46dcf0a9",
+      "commit_url": "https://github.com/apache/superset/commit/7c23cb0b3fd224c320b35f05e74b572033569154",
+      "diff_sha256": "8e6de1ecf5465a3b595d3561676f41614e7d46d02dd9d65a23c6c5dc76da0760",
+      "evidence_sha256": "d00c7b253701bba2b5cfb926bc41a75e94404864c60042c115ef695d9d9ef866",
+      "key": "GHSA-95mg-jgfx-54v9|apache-superset",
+      "release_url": "https://files.pythonhosted.org/packages/f3/ac/269aec784b54813c0531015bf220e0540f1bdaac0ddec7ab6edfc4fb607b/apache-superset-3.0.2.tar.gz"
+    },
+    {
+      "archive_sha256": "84bfff6e4e0b27b59e7ef441f818b4e0741040295c74da988f11274e70f62cf4",
+      "commit_url": "https://github.com/dask/distributed/commit/ab72092a8a938923c2bb51a2cd14ca26614827fa",
+      "diff_sha256": "e1927a9a612af41cd34871e7caeb0abb19a1cd1effb9b6db638d36556433c465",
+      "evidence_sha256": "8273edd0f57e1743204453a65c5aece2e76bee20a1aa04020aff95e709e31310",
+      "key": "GHSA-c336-7962-wfj2|distributed",
+      "release_url": "https://files.pythonhosted.org/packages/69/49/65494c6829e9de1c554ee5bb49365e1476adb86282fe3d0ed04b62efdf79/distributed-2026.1.0.tar.gz"
+    },
+    {
+      "archive_sha256": "8a5226a50b294680de59d1127592dc649d3cc8e8bca4bb7a616b473c3498df39",
+      "commit_url": "https://github.com/litestar-org/litestar/commit/a07b79b84d8717bec5ac4d4674c1e4920ba9c813",
+      "diff_sha256": "2b772da8c39b3e577a82d8c0401b6695b9ea7577dc0affa00350270fd338b392",
+      "evidence_sha256": "f79eed4980cbc8efa1cfec49b873c024486691804ac30342ae6efd14b3a7ee3b",
+      "key": "GHSA-83pv-qr33-2vcf|starlite",
+      "release_url": "https://files.pythonhosted.org/packages/ab/2b/91e8467dcf9b701ca94fbd30791149be20432f62a190fa3fff1c49aaf521/starlite-1.51.15.tar.gz"
+    },
+    {
+      "archive_sha256": "dc94b1f93b708153359f2077bfe78c42a34c831aee23a29f2bf6fca92df468d6",
+      "commit_url": "https://github.com/vovchic17/aiosend/commit/db20f0a742209dfac181863d398ec5112687efa4",
+      "diff_sha256": "1f4dcd4da076bfd7b42289c13e7b902776a38025582deee6f27862b79f284ce2",
+      "evidence_sha256": "a2700f7b0c1e1db1ee911302b403c43104691b5458bacc73b271c32bb924eb00",
+      "key": "GHSA-7m8f-hgjq-8gc9|aiosend",
+      "release_url": "https://files.pythonhosted.org/packages/08/c7/3d9aa8c5255d00beb5e8e8256220d3772f06cbe6764902efe3bd82146cf3/aiosend-3.0.6.tar.gz"
+    },
+    {
+      "archive_sha256": "6c864d129be9d787409e01724911fdcf8f6c4d14249cc07998be339075e2f803",
+      "commit_url": "https://github.com/airbnb/knowledge-repo/commit/f026ad2afea14e0ffc91f1aa0eaedcdc72c63167",
+      "diff_sha256": "4ee2f5c2af173c6e9d4517096d6644d361ed6251f056e170a916e68fadecac8c",
+      "evidence_sha256": "94f94e1a296b299016bed65e1c7503c1bcad024dfb9c0ed72798e79fef60e225",
+      "key": "GHSA-xmw7-848p-p95w|knowledge-repo",
+      "release_url": "https://files.pythonhosted.org/packages/3b/66/496df45f33611c4fda9d6c4bc43f51b8165bc606a9b85b6d178da79d5844/knowledge_repo-0.8.9.tar.gz"
+    },
+    {
+      "archive_sha256": "c3204fbe8ded148e1eca6720ba0398298c159f29ec76dfc6f7dd7ed999ae1767",
+      "commit_url": "https://github.com/poezio/slixmpp/commit/7cd73b594e8122dddf847953fcfc85ab4d316416",
+      "diff_sha256": "03d038a6c7ef4404c0e2f9638223bab288ccb99bad6e2abf7b939de5f5527bfb",
+      "evidence_sha256": "a379369ea8edddaacfff458095ea989b8081751a4e536b6afc50416f413e74f8",
+      "key": "GHSA-4g62-mfwx-4q48|slixmpp",
+      "release_url": "https://files.pythonhosted.org/packages/69/8f/1fa625d035af93bd3dd72589e33e3ff1954bdd37546bedc9246d048b0c93/slixmpp-1.4.2.tar.gz"
+    },
+    {
+      "archive_sha256": "e4adc8133353872bbaaa0b14b83c2e86602ae462ab57ccd96c49e196ac6aee16",
+      "commit_url": "https://github.com/openstack/octavia/commit/ae7c87f54a6c5483a608d5e9fe51ea1966ea1f7e",
+      "diff_sha256": "7676a23e6c7ebc4dfc927a60bb1b7a159e8d253f56d2ed890f750b16014efc1b",
+      "evidence_sha256": "408f7d9217fa02898d239cd8e13d12fd60ebe83c2b3fe3a0f950f70ad115c954",
+      "key": "GHSA-qcj3-h27m-mp9x|octavia",
+      "release_url": "https://files.pythonhosted.org/packages/dd/8d/cc9365bb211aa52697fab61281a4964a5c4a811e81e84f147a1d5799e5c6/octavia-2.1.0.tar.gz"
+    },
+    {
+      "archive_sha256": "0552299088dc3a51bdb249887b63572b5670d61e3eef1ee6df61a6c930602bf1",
+      "commit_url": "https://github.com/tryton/trytond/commit/30e978593733385db3144f8c583eeb4679575cf0",
+      "diff_sha256": "407e8e64b4af4d0bdbf2e7f48c2d9d06dee831f8658088ee19231e3d221b635f",
+      "evidence_sha256": "f189e2242853999ec5eeb0fce521ee54ea26fa6b91ad7a38bcdb0c4f5931e218",
+      "key": "GHSA-7cwg-2575-3546|trytond",
+      "release_url": "https://files.pythonhosted.org/packages/87/ef/519c412488559307a933d9fdd736e73f510845f8fbff2e930d32b70869ff/trytond-4.2.3.tar.gz"
+    },
+    {
+      "archive_sha256": "0b48289220e24ced2597f875b3c46eb597f3a1893e4b5e2069e62df88895a54d",
+      "commit_url": "https://github.com/paramiko/paramiko/commit/4c491e299c9b800358b16fa4886d8d94f45abe2e",
+      "diff_sha256": "7cb7c7737c766a186ea2af238de04f2e9495c931f431ec097f57f1dddc2b195e",
+      "evidence_sha256": "bf04d1464396015cbf8cc0f56678262ddd2226c82118fc399b2e118a0a35ab88",
+      "key": "GHSA-f8q4-jwww-x3wv|paramiko",
+      "release_url": "https://files.pythonhosted.org/packages/25/99/4039e0d80358890fae67ebf212675bfe61db1587aa473b0d3ac8c6e1c0c0/paramiko-2.9.3.tar.gz"
+    },
+    {
+      "archive_sha256": "986e0838faef3c344d8c00b0079814ca357a39b17f7642e06beb075d3c59c770",
+      "commit_url": "https://github.com/langchain-ai/langchain/commit/fab24457bcf8ede882abd11419769c92bc4e7751",
+      "diff_sha256": "e3b8fef94464134735aa37089438644a848e4db95fb5d2864d65e4bc6a341ca8",
+      "evidence_sha256": "6fd35a79e83348103d473c2d05c25e60d0a771b1b389320bfbd9bb738565de09",
+      "key": "GHSA-2qmj-7962-cjq8|langchain",
+      "release_url": "https://files.pythonhosted.org/packages/6a/59/da8f7368952228a9e8fa26b03ac7769a124fae9180bb80eb068c95f1d5cd/langchain-0.0.225.tar.gz"
+    },
+    {
+      "archive_sha256": "eb0807323572642ab73fd86fe53d88d843ce617dd1ddf430351ad0759809a0ae",
+      "commit_url": "https://github.com/grpc/grpc/commit/65a2a895afaf1d2072447b9baf246374b182a946",
+      "diff_sha256": "4e2d8742263d36d3a54d988ed7c3c76fd64bf5b93c74319119c71caffc364f2a",
+      "evidence_sha256": "976e023a9568c0c81f57e20c6ad863a6b31a8c8baf821d301c15b427fcb4bfa6",
+      "key": "GHSA-9hxf-ppjv-w6rq|grpcio",
+      "release_url": "https://files.pythonhosted.org/packages/ef/e4/5c717f3c6c65b7c5ff2542ca25d6c2ce0f99d9ee9119620c6e2325a6da79/grpcio-1.54.0.tar.gz"
+    },
+    {
+      "archive_sha256": "e685e47dec0478a1d18e47a7cfe5a2d766e7d18a908394121f68732950979871",
+      "commit_url": "https://github.com/openstack/neutron/commit/54aa6e81cb17b33ce4d5d469cc11dec2869c762d",
+      "diff_sha256": "d3e20f2822d74e750613b2ac1e72f971421f48e0cf7c8c57853052ad338301f1",
+      "evidence_sha256": "6dbb2eebc4bc7203b08924c4abc75c1c4e244cf6bfc5018a9c6dc0df5a03408e",
+      "key": "GHSA-x634-34m9-96mp|neutron",
+      "release_url": "https://files.pythonhosted.org/packages/c2/6b/1e3f4897aa6dc4cdf61255af81d472ec16c1207c6ec9c6b6ad4eed991555/neutron-12.0.3.tar.gz"
+    },
+    {
+      "archive_sha256": "efb274799819440f95b4ab3b818869f1ce9ae26c5beacba0201d1a1b76b54f86",
+      "commit_url": "https://github.com/oauthlib/oauthlib/commit/77a5f1c8ce00da2b0b8c5f6e9cc129920085f114",
+      "diff_sha256": "52c1d1a85a3101c0b595c2fe3079a22ee4c603e70d988e8f04778ae47c6e78ff",
+      "evidence_sha256": "076dd664f3b2e74fb82777eb48316402c6371f76e49a6bf23903a1b5d01b4831",
+      "key": "GHSA-3jp2-3mrg-2vxc|oauthlib",
+      "release_url": "https://files.pythonhosted.org/packages/7a/d8/a1bcc8ba112a627f8ffbdc212a78ce18d3ac07e91a5ca65d27918eee25a1/oauthlib-4.0.0.tar.gz"
+    },
+    {
+      "archive_sha256": "cb5945d6424a98d694c2b9a0264519fab4363711065a46aa0ae7a2195b92e71f",
+      "commit_url": "https://github.com/nltk/nltk/commit/89fe2ec2c6bae6e2e7a46dad65cc34231976ed8a",
+      "diff_sha256": "97ff51c18afb4c4659a1043fa2b26338ebc46543bc9b51e7a1a5733a5ccfe1ce",
+      "evidence_sha256": "0705476fed786a6ff03d94bb1828115e0b225bd7079c779936c4ea3277848cc0",
+      "key": "GHSA-469j-vmhf-r6v7|nltk",
+      "release_url": "https://files.pythonhosted.org/packages/e1/8f/915e1c12df07c70ed779d18ab83d065718a926e70d3ea33eb0cd66ffb7c0/nltk-3.9.3.tar.gz"
+    },
+    {
+      "archive_sha256": "b4c2fabeb0378326bf28a8fae8495e8df9ccafaef4b171cdb944657f78566abd",
+      "commit_url": "https://github.com/openstack/python-swiftclient/commit/b182112719ab87942472e44aa3446ea0eb19a289",
+      "diff_sha256": "087c703fa3d67080a1449971a7fc67fb8adf902d1556376bd5aaccd78a05043c",
+      "evidence_sha256": "b02f472137393cfd97260e662208716ea063bd9238ed30ff114301d5aa245392",
+      "key": "GHSA-p3xv-97g8-4wmj|python-swiftclient",
+      "release_url": "https://files.pythonhosted.org/packages/de/f5/9585848cccc7bd08c99d059e8040d0d5dd0a3517a50fa9a4f2b693130787/python-swiftclient-2.0.tar.gz"
+    },
+    {
+      "archive_sha256": "11cba5bfaad85bbb7e95479071769a0e56f1d515646f6ee203f6d475889d3b25",
+      "commit_url": "https://github.com/Project-MONAI/MONAI/commit/9078a72f3992e49bd4560db510be9ec4ccf972cc",
+      "diff_sha256": "eddd3518b9e46809c6df4664dc93c8861db0ce560ea7b0e9eba1db6f43734cda",
+      "evidence_sha256": "3a545b9ea2abd7c7ce48f087d97a0a53f79e326bbc689c0ae4dd86b23bac754e",
+      "key": "GHSA-89gg-p5r5-q6r4|monai",
+      "release_url": "https://files.pythonhosted.org/packages/db/26/cb4a67d7ab99fa848cf9998d9159a2d368b2dacc6f94b983a4ab36cd9005/monai-1.5.2.tar.gz"
+    },
+    {
+      "archive_sha256": "6c692e3879dde0b67a9dc78f9bfb6f61c666b4562fd8619632d7043fb5b691b0",
+      "commit_url": "https://github.com/numpy/numpy/commit/89b688732b37616c9d26623f81aaee1703c30ffb",
+      "diff_sha256": "06b26587ab2288e2b01f0cbe7ee70cf954a8efdfb04ec2a7c2c53bccb74561c8",
+      "evidence_sha256": "ad2bdbe5e76878e958100e588cfb5d4406f922ceb38e3afc99af07b16ea757d3",
+      "key": "GHSA-9fq2-x9r6-wfmf|numpy",
+      "release_url": "https://files.pythonhosted.org/packages/cf/8d/6345b4f32b37945fedc1e027e83970005fc9c699068d2f566b82826515f2/numpy-1.16.2.zip"
+    },
+    {
+      "archive_sha256": "7cd1e5a3aaf609979583eeca2eb34177622570b8fa8f586a605c6b1c34e7ebdb",
+      "commit_url": "https://github.com/langchain-ai/langchain/commit/43eef435505a1c907227b724c0c760ad5fc01790",
+      "diff_sha256": "09b686a3d0b97bc6a5422d9ab36efaa5d2b3bfef54043c8b19ada1146f889653",
+      "evidence_sha256": "276e827f33f5a76955e2c76042a6da2314bb6b991e338b5397fffe79f1f288c5",
+      "key": "GHSA-m42m-m8cr-8m58|langchain-text-splitters",
+      "release_url": "https://files.pythonhosted.org/packages/91/52/d43ad77acae169210cc476cbc1e4ab37a701017c950211a11ab500fe7d7e/langchain_text_splitters-0.3.9.tar.gz"
+    },
+    {
+      "archive_sha256": "6c2e0338b41ce8c24ace0679dfad828f72999fc04dd6fb3f7db0c742f8d740c7",
+      "commit_url": "https://github.com/apache/airflow/commit/628aa1f99c865d97d0b1c7c76e630e43a7b8d319",
+      "diff_sha256": "d156a76440faddf1cefec66b54f1136e10e0a2188152e6da988bde64b18597de",
+      "evidence_sha256": "a0c640512b66c9a1d0551be9b00de91008f3061bde34c47991c655b5a44833c4",
+      "key": "GHSA-65xw-pcqw-hjrh|apache-airflow",
+      "release_url": "https://files.pythonhosted.org/packages/be/72/8ff8ece8ced5d08b6e2e8c14fac1cc6b3faa03955fbb999e2216543778a9/apache-airflow-2.2.3.tar.gz"
+    },
+    {
+      "archive_sha256": "8b2ca8885d91c1dcc634cc8e9139184a9c4c53ee6a95f21cbc7238bc6f0e0d2b",
+      "commit_url": "https://github.com/open-webui/open-webui/commit/2f75eef499cc5cb48deb639cebebf86c405640bd",
+      "diff_sha256": "9b29b6d1d02c9fbf86d2fa40308e5451f7fec5b7817ad3ca45368167bce9b49a",
+      "evidence_sha256": "3c93efb47e25c6151f55148978caa046c96c062507b5995157f2e8befc73d2b9",
+      "key": "GHSA-5v9m-57mq-qc75|open-webui",
+      "release_url": "https://files.pythonhosted.org/packages/99/03/298f8f27ee341e9e998d9a71e43d991d7e0ea89dc339ee5be1b1a48bd807/open_webui-0.5.12.tar.gz"
+    },
+    {
+      "archive_sha256": "143923498adbd05d55546d59c522b297dd914035f2dd30a3df682096bef4ba00",
+      "commit_url": "https://github.com/libp2p/py-libp2p/commit/146ea87d1a20cc7dacf684ecf7c204543be04b37",
+      "diff_sha256": "18fd409b442a7a9164594a9557e5ea212d04569386c9f08627c4d4eff3a21a0a",
+      "evidence_sha256": "87d25ecf52a2aea207572039eee7729e8705098cdd37080ec91a08de68b40f88",
+      "key": "GHSA-hmj8-5xmh-5573|libp2p",
+      "release_url": "https://files.pythonhosted.org/packages/c4/a2/f16c5d2dc5bfb5413f4cb734f0da0d1f14af0614832aa7091f54c35031e4/libp2p-0.7.0.tar.gz"
+    },
+    {
+      "archive_sha256": "91e1e96d50dc4a296dce77b9e28c29a7401fbaca6809989b2029266db6172967",
+      "commit_url": "https://github.com/gevent/gevent/commit/2f53c851eaf926767fbac62385615efd4886221c",
+      "diff_sha256": "ca9bf10d6d793d993d47d15bc7b3c429c0692c17430b31cfcac24acd9ee12372",
+      "evidence_sha256": "5504b52909843f34cebf684a533a5cf577e10db1c8273b28cfac935a14449758",
+      "key": "GHSA-x7m3-jprg-wc5g|gevent",
+      "release_url": "https://files.pythonhosted.org/packages/7e/20/cad6c12ad933babbabe4a01ce4ae05b235f293455bf0658c7a2aabee37d4/gevent-23.9.0-cp39-cp39-win32.whl"
+    },
+    {
+      "archive_sha256": "853b2038496fb8f85cad205943dede877f65ab86e856f296587885dafcef643d",
+      "commit_url": "https://github.com/mlflow/mlflow/commit/32de2154ef9f946160e5dc01a4d8a449dd0bd259",
+      "diff_sha256": "db5c77c9f9dba5c6a2e9e3388a55ca41b8f02f76252884a3d613f875be5bd7bc",
+      "evidence_sha256": "4b831ecdc0d41fa2c97f09947db7a34a04cce34dfa4796bc33796f5b534c451a",
+      "key": "GHSA-4qq5-mxxx-m6gg|mlflow",
+      "release_url": "https://files.pythonhosted.org/packages/93/9f/8ce30e5ce2cabfa5b5d503efaa32c0bc5763f4764ed617341364eefda2c0/mlflow-2.7.1.tar.gz"
+    },
+    {
+      "archive_sha256": "ee6e2963e92762923956fe5d3479b1fdc3b76c83f290aad131a2f98c3df0593e",
+      "commit_url": "https://github.com/python-pillow/Pillow/commit/8531b01d6cdf0b70f256f93092caa2a5d91afc11",
+      "diff_sha256": "9e3530b3c847c6a9a4b9d6fc0631cf316b951d6e7ac3cdcd020fde36fec9ed92",
+      "evidence_sha256": "5c65daeb7e0d6cdc1e72bc43bfa9cfcdf894745b367efbf3e6791f258940d7f5",
+      "key": "GHSA-8vj2-vxx3-667w|pillow",
+      "release_url": "https://files.pythonhosted.org/packages/b0/43/3e286c93b9fa20e233d53532cc419b5aad8a468d91065dbef4c846058834/Pillow-9.0.0.tar.gz"
+    },
+    {
+      "archive_sha256": "119e5a0ad0678444c0bbf95755da571e5e372ab12df7c6115ddd26e364a8ddfa",
+      "commit_url": "https://github.com/pytorchlightning/pytorch-lightning/commit/62f1e82e032eb16565e676d39e0db0cac7e34ace",
+      "diff_sha256": "799706ec4f92ee1bc7a1f1610fe8f5d95adc03ec2a17b93c47336809a032237d",
+      "evidence_sha256": "e3a39aabe958931f91dd6c822f8958d4c8892357c1eb77f3dd55c6a4e38674d6",
+      "key": "GHSA-2vj5-px25-gjrp|pytorch-lightning",
+      "release_url": "https://files.pythonhosted.org/packages/de/84/88b3bdc376d671c8ac165758a10ddb6ae1a3e034f78d75a96a1b8fdc644d/pytorch-lightning-1.5.10.tar.gz"
+    },
+    {
+      "archive_sha256": "79ffb45cf9f4b101a807595bcb3e72e0396202e0b1d25d689134b48c4216a81a",
+      "commit_url": "https://github.com/fredrik-johansson/mpmath/commit/46d44c3c8f3244017fe1eb102d564eb4ab8ef750",
+      "diff_sha256": "ec6f51b68e9856f73d9926b0ce468e263a549a4e32f2f0213f02f054db4c63df",
+      "evidence_sha256": "1273e7db1d3eb124037d765de68be605344447eab3f40aa90bab1c22f766c1f4",
+      "key": "GHSA-f865-m6cq-j9vx|mpmath",
+      "release_url": "https://files.pythonhosted.org/packages/95/ba/7384cb4db4ed474d4582944053549e02ec25da630810e4a23454bc9fa617/mpmath-1.2.1.tar.gz"
+    }
+  ],
+  "sample_seed": 20261223
+}

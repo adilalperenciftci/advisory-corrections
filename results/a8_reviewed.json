@@ -1,0 +1,351 @@
+{
+  "blind_evidence_sha256": "596639a7ebdd9d1b244692b76c736e980f47722e3824839f066d34a12796ab90",
+  "calibration_sha256": "2613c697f400b1ee4b6c2f975e8820450c9528cc803b1d8caff5b0fa3d428fc6",
+  "check_sha256": "c781845f10c3c4a5295094bc56bc4dc457ce19ed071945dec9b7da1e11aa6690",
+  "manual_seed": 20261224,
+  "raw": {
+    "answered_packages": 42,
+    "answered_pairs": 59,
+    "by_direction": {
+      "false_alarm": {
+        "no_answer": 28,
+        "real_correction": 16,
+        "wrong_change": 3
+      },
+      "missed": {
+        "no_answer": 34,
+        "real_correction": 37,
+        "wrong_change": 3
+      }
+    },
+    "classes": {
+      "no_answer": 62,
+      "real_correction": 53,
+      "wrong_change": 6
+    },
+    "selected_packages": 69,
+    "selected_pairs": 121
+  },
+  "raw_cases_sha256": "5507c3acbd21ff81f79ab09c95c440f38f3854e2b3be1a7a27e136906f2c4058",
+  "rejections": [
+    {
+      "id": "GHSA-hx9q-6w63-j58v",
+      "package": "orjson",
+      "reason": "The added reserve_minimum!(writer) line matched other formatter calls, while the changed closing-object line in src/serialize/writer/formatter.rs still has debug_assert_has_capacity!(writer). This line match does not identify the fix in orjson 3.11.5."
+    }
+  ],
+  "review_manifest_sha256": "d3f02804bcabdf8779ab7cf9a2d97b2ca8695ef9c508ab23c37620a0ac4ef87e",
+  "reviewed": {
+    "answered_packages": 41,
+    "answered_pairs": 58,
+    "by_direction": {
+      "false_alarm": {
+        "no_answer": 28,
+        "real_correction": 16,
+        "wrong_change": 3
+      },
+      "missed": {
+        "no_answer": 35,
+        "real_correction": 37,
+        "wrong_change": 2
+      }
+    },
+    "classes": {
+      "no_answer": 63,
+      "real_correction": 53,
+      "wrong_change": 5
+    },
+    "selected_packages": 69,
+    "selected_pairs": 121
+  },
+  "sample": {
+    "by_direction": {
+      "false_alarm": {
+        "real_correction": 9,
+        "wrong_change": 1
+      },
+      "missed": {
+        "real_correction": 18,
+        "wrong_change": 2
+      }
+    },
+    "cases": [
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "f35f4cf102edbbd1996702159d277d783d4ee050ebba93d29b598ae7f3cf0f3b",
+        "flipped_version": "5.0.1",
+        "id": "GHSA-43qf-4rqw-9q2g",
+        "package": "flask-cors"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "bfe9304d916d0154318009bbfbdc2f517adcf29be87213741cda9a2ddc570963",
+        "flipped_version": "2.7.2",
+        "id": "GHSA-83pv-qr33-2vcf",
+        "package": "litestar"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "a263961c30d5ddc9b5b9ed62fc5c0fe98fd430a37ca5c94a570926bb5fd59487",
+        "flipped_version": "16.0.1",
+        "id": "GHSA-2j23-fwqm-mgwr",
+        "package": "keystone"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "e598f05e64a0852aa586d9b526486b9c02d88aa595aa8f54065909e08a0e2127",
+        "flipped_version": "9.1.0",
+        "id": "GHSA-443j-6p7g-6v4w",
+        "package": "mistral"
+      },
+      {
+        "answer": "safe",
+        "class": "wrong_change",
+        "direction": "missed",
+        "evidence_sha256": "d00c7b253701bba2b5cfb926bc41a75e94404864c60042c115ef695d9d9ef866",
+        "flipped_version": "3.0.2",
+        "id": "GHSA-95mg-jgfx-54v9",
+        "package": "apache-superset"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "8273edd0f57e1743204453a65c5aece2e76bee20a1aa04020aff95e709e31310",
+        "flipped_version": "2026.1.0",
+        "id": "GHSA-c336-7962-wfj2",
+        "package": "distributed"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "f79eed4980cbc8efa1cfec49b873c024486691804ac30342ae6efd14b3a7ee3b",
+        "flipped_version": "1.51.15",
+        "id": "GHSA-83pv-qr33-2vcf",
+        "package": "starlite"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "a2700f7b0c1e1db1ee911302b403c43104691b5458bacc73b271c32bb924eb00",
+        "flipped_version": "3.0.6",
+        "id": "GHSA-7m8f-hgjq-8gc9",
+        "package": "aiosend"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "94f94e1a296b299016bed65e1c7503c1bcad024dfb9c0ed72798e79fef60e225",
+        "flipped_version": "0.8.9",
+        "id": "GHSA-xmw7-848p-p95w",
+        "package": "knowledge-repo"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "a379369ea8edddaacfff458095ea989b8081751a4e536b6afc50416f413e74f8",
+        "flipped_version": "1.4.2",
+        "id": "GHSA-4g62-mfwx-4q48",
+        "package": "slixmpp"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "408f7d9217fa02898d239cd8e13d12fd60ebe83c2b3fe3a0f950f70ad115c954",
+        "flipped_version": "2.1.0",
+        "id": "GHSA-qcj3-h27m-mp9x",
+        "package": "octavia"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "f189e2242853999ec5eeb0fce521ee54ea26fa6b91ad7a38bcdb0c4f5931e218",
+        "flipped_version": "4.2.3",
+        "id": "GHSA-7cwg-2575-3546",
+        "package": "trytond"
+      },
+      {
+        "answer": "affected",
+        "class": "wrong_change",
+        "direction": "false_alarm",
+        "evidence_sha256": "bf04d1464396015cbf8cc0f56678262ddd2226c82118fc399b2e118a0a35ab88",
+        "flipped_version": "2.9.3",
+        "id": "GHSA-f8q4-jwww-x3wv",
+        "package": "paramiko"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "6fd35a79e83348103d473c2d05c25e60d0a771b1b389320bfbd9bb738565de09",
+        "flipped_version": "0.0.225",
+        "id": "GHSA-2qmj-7962-cjq8",
+        "package": "langchain"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "976e023a9568c0c81f57e20c6ad863a6b31a8c8baf821d301c15b427fcb4bfa6",
+        "flipped_version": "1.54.0",
+        "id": "GHSA-9hxf-ppjv-w6rq",
+        "package": "grpcio"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "6dbb2eebc4bc7203b08924c4abc75c1c4e244cf6bfc5018a9c6dc0df5a03408e",
+        "flipped_version": "12.0.3",
+        "id": "GHSA-x634-34m9-96mp",
+        "package": "neutron"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "076dd664f3b2e74fb82777eb48316402c6371f76e49a6bf23903a1b5d01b4831",
+        "flipped_version": "4.0.0",
+        "id": "GHSA-3jp2-3mrg-2vxc",
+        "package": "oauthlib"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "0705476fed786a6ff03d94bb1828115e0b225bd7079c779936c4ea3277848cc0",
+        "flipped_version": "3.9.3",
+        "id": "GHSA-469j-vmhf-r6v7",
+        "package": "nltk"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "b02f472137393cfd97260e662208716ea063bd9238ed30ff114301d5aa245392",
+        "flipped_version": "2.0",
+        "id": "GHSA-p3xv-97g8-4wmj",
+        "package": "python-swiftclient"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "3a545b9ea2abd7c7ce48f087d97a0a53f79e326bbc689c0ae4dd86b23bac754e",
+        "flipped_version": "1.5.2",
+        "id": "GHSA-89gg-p5r5-q6r4",
+        "package": "monai"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "ad2bdbe5e76878e958100e588cfb5d4406f922ceb38e3afc99af07b16ea757d3",
+        "flipped_version": "1.16.2",
+        "id": "GHSA-9fq2-x9r6-wfmf",
+        "package": "numpy"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "276e827f33f5a76955e2c76042a6da2314bb6b991e338b5397fffe79f1f288c5",
+        "flipped_version": "0.3.9",
+        "id": "GHSA-m42m-m8cr-8m58",
+        "package": "langchain-text-splitters"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "a0c640512b66c9a1d0551be9b00de91008f3061bde34c47991c655b5a44833c4",
+        "flipped_version": "2.2.3",
+        "id": "GHSA-65xw-pcqw-hjrh",
+        "package": "apache-airflow"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "3c93efb47e25c6151f55148978caa046c96c062507b5995157f2e8befc73d2b9",
+        "flipped_version": "0.5.12",
+        "id": "GHSA-5v9m-57mq-qc75",
+        "package": "open-webui"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "87d25ecf52a2aea207572039eee7729e8705098cdd37080ec91a08de68b40f88",
+        "flipped_version": "0.7.0",
+        "id": "GHSA-hmj8-5xmh-5573",
+        "package": "libp2p"
+      },
+      {
+        "answer": "safe",
+        "class": "real_correction",
+        "direction": "false_alarm",
+        "evidence_sha256": "5504b52909843f34cebf684a533a5cf577e10db1c8273b28cfac935a14449758",
+        "flipped_version": "23.9.0",
+        "id": "GHSA-x7m3-jprg-wc5g",
+        "package": "gevent"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "4b831ecdc0d41fa2c97f09947db7a34a04cce34dfa4796bc33796f5b534c451a",
+        "flipped_version": "2.7.1",
+        "id": "GHSA-4qq5-mxxx-m6gg",
+        "package": "mlflow"
+      },
+      {
+        "answer": "safe",
+        "class": "wrong_change",
+        "direction": "missed",
+        "evidence_sha256": "5c65daeb7e0d6cdc1e72bc43bfa9cfcdf894745b367efbf3e6791f258940d7f5",
+        "flipped_version": "9.0.0",
+        "id": "GHSA-8vj2-vxx3-667w",
+        "package": "pillow"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "e3a39aabe958931f91dd6c822f8958d4c8892357c1eb77f3dd55c6a4e38674d6",
+        "flipped_version": "1.5.10",
+        "id": "GHSA-2vj5-px25-gjrp",
+        "package": "pytorch-lightning"
+      },
+      {
+        "answer": "affected",
+        "class": "real_correction",
+        "direction": "missed",
+        "evidence_sha256": "1273e7db1d3eb124037d765de68be605344447eab3f40aa90bab1c22f766c1f4",
+        "flipped_version": "1.2.1",
+        "id": "GHSA-f865-m6cq-j9vx",
+        "package": "mpmath"
+      }
+    ],
+    "classes": {
+      "real_correction": 27,
+      "wrong_change": 3
+    },
+    "seed": 20261223,
+    "size": 30
+  }
+}

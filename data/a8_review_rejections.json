@@ -1,0 +1,7 @@
+[
+  {
+    "id": "GHSA-hx9q-6w63-j58v",
+    "package": "orjson",
+    "reason": "The added reserve_minimum!(writer) line matched other formatter calls, while the changed closing-object line in src/serialize/writer/formatter.rs still has debug_assert_has_capacity!(writer). This line match does not identify the fix in orjson 3.11.5."
+  }
+]
