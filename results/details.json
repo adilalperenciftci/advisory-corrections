@@ -1,4 +1,8 @@
 {
+  "earlier_study": {
+    "found_here": 13,
+    "pypi_cases": 13
+  },
   "examples": [
     {
       "cve": "CVE-2023-32732",
@@ -105,6 +109,12 @@
       ]
     }
   ],
+  "named_fix": {
+    "advisories": 126,
+    "named_fix_changed": 38,
+    "no_fix_named": 64,
+    "other_release": 88
+  },
   "waits": {
     "false_alarm": {
       "advisories": 142,

@@ -1,0 +1,77 @@
+{
+  "article": "https://doi.org/10.1016/j.cose.2026.105277",
+  "commit": "3414d6123206353eab5cb2dd4ead0cc0db161e4b",
+  "file": "results/reversals.csv",
+  "file_sha256": "45e917dfebae73f9fed06a93d786564ee836664b860e09631e813d6c9f4fd9b6",
+  "followed_releases": 4130,
+  "later_affected": 30,
+  "license": "MIT, Copyright (c) 2026 Cemil Emre Yavas, Nancy R. Mead, and Lei Chen",
+  "pypi_cases": [
+    {
+      "id": "GHSA-4hh5-2678-83fx",
+      "package": "prefect",
+      "version": "2.14.3"
+    },
+    {
+      "id": "GHSA-4xh5-x5gv-qwph",
+      "package": "pip",
+      "version": "25.2"
+    },
+    {
+      "id": "GHSA-5pv6-rprw-82wv",
+      "package": "horizon",
+      "version": "19.4.0"
+    },
+    {
+      "id": "GHSA-8ggh-xwr9-3373",
+      "package": "ansible",
+      "version": "12.0.0"
+    },
+    {
+      "id": "GHSA-95mg-jgfx-54v9",
+      "package": "apache-superset",
+      "version": "3.0.1"
+    },
+    {
+      "id": "GHSA-9hxf-ppjv-w6rq",
+      "package": "grpcio",
+      "version": "1.53.0"
+    },
+    {
+      "id": "GHSA-9jmq-rx5f-8jwq",
+      "package": "nbconvert",
+      "version": "6.3"
+    },
+    {
+      "id": "GHSA-cfgp-2977-2fmm",
+      "package": "grpcio",
+      "version": "1.53.0"
+    },
+    {
+      "id": "GHSA-f83h-ghpp-7wcc",
+      "package": "pdfminer-six",
+      "version": "20251107"
+    },
+    {
+      "id": "GHSA-pf5v-pqfv-x8jj",
+      "package": "opencanary",
+      "version": "0.9.4"
+    },
+    {
+      "id": "GHSA-q34m-jh98-gwm2",
+      "package": "quart",
+      "version": "0.19.7"
+    },
+    {
+      "id": "GHSA-q84m-rmw3-4382",
+      "package": "langchain-core",
+      "version": "0.1.34"
+    },
+    {
+      "id": "GHSA-vf7j-cmrj-pmmm",
+      "package": "zenml",
+      "version": "0.44.1"
+    }
+  ],
+  "source": "https://github.com/cemildocuments/advisory-reversals"
+}

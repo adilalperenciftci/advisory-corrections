@@ -1,6 +1,10 @@
 from collections import defaultdict
 from statistics import median
 
+from packaging.version import Version
+
+from study import bound
+
 DAY = 24 * 60 * 60
 
 
@@ -48,3 +52,34 @@ def range_text(parts: list[dict]) -> str:
             if lower is not None:
                 pieces.append("all versions" if lower == "0" else f">= {lower}")
     return " or ".join(pieces)
+
+
+def named_fixes(parts: list[dict]) -> set[Version]:
+    """Releases the record gives as the fix."""
+    return {
+        bound(event["fixed"])
+        for part in parts
+        for item in part.get("ranges") or []
+        if item.get("type") == "ECOSYSTEM"
+        for event in item["events"]
+        if event.get("fixed")
+    }
+
+
+def fix_counts(missed: list[dict]) -> dict:
+    """Split the advisories with a safe to affected change by the fix named at first.
+
+    Each item holds an advisory id, the fixes its first record named for the package
+    and the releases that changed.
+    """
+    fixes = defaultdict(set)
+    changed = defaultdict(bool)
+    for item in missed:
+        fixes[item["id"]] |= item["fixes"]
+        changed[item["id"]] |= not item["fixes"].isdisjoint(item["releases"])
+    return {
+        "advisories": len(fixes),
+        "named_fix_changed": sum(changed.values()),
+        "other_release": sum(not value for value in changed.values()),
+        "no_fix_named": sum(not value for value in fixes.values()),
+    }

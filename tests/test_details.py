@@ -1,6 +1,8 @@
 import unittest
 
-from details import range_text, waits
+from packaging.version import Version
+
+from details import fix_counts, named_fixes, range_text, waits
 
 
 def pair(advisory, package, flips, t0=0, status="eligible"):
@@ -56,6 +58,47 @@ class DetailsTest(unittest.TestCase):
             ">= 1, < 1.5 or >= 2, <= 2.3",
         )
         self.assertEqual(range_text([part({"introduced": "0"})]), "all versions")
+
+    def test_named_fixes_ignore_open_ranges_and_commit_ranges(self):
+        parts = [
+            {
+                "ranges": [
+                    {"type": "ECOSYSTEM", "events": [{"introduced": "0"}]},
+                    {
+                        "type": "ECOSYSTEM",
+                        "events": [{"introduced": "1"}, {"fixed": "1.2.0"}],
+                    },
+                    {"type": "GIT", "events": [{"introduced": "0"}, {"fixed": "ab"}]},
+                ]
+            },
+            {},
+        ]
+        self.assertEqual(named_fixes(parts), {Version("1.2")})
+
+    def test_fix_counts_use_the_advisory_as_the_unit(self):
+        def item(advisory, fixes, releases):
+            return {
+                "id": advisory,
+                "fixes": set(map(Version, fixes)),
+                "releases": set(map(Version, releases)),
+            }
+
+        self.assertEqual(
+            fix_counts(
+                [
+                    item("A", ["2.0"], ["2.0", "2.1"]),
+                    item("A", [], ["7"]),
+                    item("B", ["3.0"], ["3.1"]),
+                    item("C", [], ["1.0"]),
+                ]
+            ),
+            {
+                "advisories": 3,
+                "named_fix_changed": 1,
+                "other_release": 2,
+                "no_fix_named": 1,
+            },
+        )
 
 
 if __name__ == "__main__":
