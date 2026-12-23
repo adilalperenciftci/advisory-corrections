@@ -5,12 +5,14 @@ import os
 import shutil
 from pathlib import Path
 
+from frozen import content_sha256
 from manual_compare import compare
 
 
 def rebuild(root: Path, out: Path) -> None:
     from tools.analyze_calibration import build as build_calibration
     from tools.audit_adversarial import build as build_adversarial
+    from tools.build_details import build as build_details
     from tools.build_first_last import build as build_pairs
     from tools.compare_pypa import build as build_pypa
     from tools.estimate import build as build_estimates
@@ -47,9 +49,20 @@ def rebuild(root: Path, out: Path) -> None:
     build_review(root)
     build_decision(root)
     build_adversarial(root)
+    build_details(root)
     build_readme(root)
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(figure, out / figure.name)
+
+
+def rebuilt_files(root: Path) -> list[Path]:
+    # The figure is left out: its pixels depend on the installed fonts.
+    return [
+        root / "README.md",
+        root / "data/first_last_counts.json",
+        root / "data/first_last_pairs.jsonl.gz",
+        *sorted((root / "results").glob("*.json")),
+    ]
 
 
 def main():
@@ -57,11 +70,20 @@ def main():
     parser.add_argument("--manual", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    out = Path(os.environ.get("ADVISORY_OUT", root.parent / "out"))
+    out = Path(os.environ.get("ADVISORY_OUT", root / "out"))
     if args.manual is not None:
         print(compare(root, args.manual, out))
-    else:
-        rebuild(root, out)
+        return
+    before = {path: content_sha256(path) for path in rebuilt_files(root)}
+    rebuild(root, out)
+    changed = [
+        str(path.relative_to(root))
+        for path in rebuilt_files(root)
+        if before.get(path) != content_sha256(path)
+    ]
+    if changed:
+        raise SystemExit("Rebuilt files differ: " + ", ".join(changed))
+    print(f"Rebuilt {len(before)} files from the frozen inputs, all identical.")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,5 @@
 import argparse
 import gzip
-import hashlib
 import json
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -8,6 +7,7 @@ from pathlib import Path
 
 from packaging.version import InvalidVersion, Version
 
+from frozen import content_sha256
 from study import InvalidBound, canonical_name, compare_pair, package_parts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -227,15 +227,13 @@ def build(root: Path, output: Path) -> dict:
         "missing_projects": len(release_manifest["missing_projects"]),
     }
     pairs_file = output / "first_last_pairs.jsonl.gz"
-    with (
-        pairs_file.open("wb") as packed,
-        gzip.GzipFile(filename="", fileobj=packed, mode="wb", mtime=0) as data,
-    ):
-        for row in sorted(rows, key=lambda item: (item["id"], item["package"])):
-            data.write(
-                (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
-            )
-    result["pairs_sha256"] = hashlib.sha256(pairs_file.read_bytes()).hexdigest()
+    lines = b"".join(
+        (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        for row in sorted(rows, key=lambda item: (item["id"], item["package"]))
+    )
+    if not pairs_file.exists() or gzip.decompress(pairs_file.read_bytes()) != lines:
+        pairs_file.write_bytes(gzip.compress(lines, mtime=0))
+    result["pairs_sha256"] = content_sha256(pairs_file)
     (output / "first_last_counts.json").write_text(
         json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
     )

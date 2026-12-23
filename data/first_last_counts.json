@@ -106,7 +106,7 @@
   "newer_eligible_advisories": 5766,
   "newer_flipped_advisories": 188,
   "newer_pypi_advisories": 6138,
-  "pairs_sha256": "a12a2c42263a6761a692312789aa3a5e3ff86be46820c8e749ef8f7e0f0eda71",
+  "pairs_sha256": "3900e55ed128d568c0b5e29444abbb9ba544add8106fd0806fc98443d231d687",
   "reverted_within_7_days_pairs": 1,
   "source_pin": "2aa26424b391f0b77b978c3f34e23236e675d928",
   "status_counts": {

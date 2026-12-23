@@ -6,6 +6,7 @@ from pathlib import Path
 
 import yaml
 
+from frozen import content_sha256
 from pypa_compare import classify_record, find_matches
 from study import canonical_name
 from tools.build_first_last import load_inputs
@@ -23,10 +24,7 @@ def build(root=ROOT, output=None):
     if source_index["pins"]["pypa"] != pypa_index["source_pin"]:
         raise ValueError("PyPA source pin mismatch")
     pairs_file = root / "data/first_last_pairs.jsonl.gz"
-    if (
-        hashlib.sha256(pairs_file.read_bytes()).hexdigest()
-        != pypa_index["selection_sha256"]
-    ):
+    if content_sha256(pairs_file) != pypa_index["selection_sha256"]:
         raise ValueError("PyPA selection no longer matches flipped pairs")
     archive = root / "data/pypa_records.jsonl.gz"
     if (

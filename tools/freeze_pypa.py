@@ -7,6 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
+from frozen import content_sha256
 from tools.pin_sources import fetch_blobs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,9 +128,7 @@ def freeze(source, scratch, destination):
         "source_pin": PIN,
         "selected_records": len(selected),
         "unique_blobs": len(ids),
-        "selection_sha256": hashlib.sha256(
-            (ROOT / "data/first_last_pairs.jsonl.gz").read_bytes()
-        ).hexdigest(),
+        "selection_sha256": content_sha256(ROOT / "data/first_last_pairs.jsonl.gz"),
         "pypa_records_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
     }
     write_json(destination / "pypa_index.json", index)

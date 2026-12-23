@@ -7,6 +7,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from frozen import content_sha256
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -117,9 +119,7 @@ def build(root=ROOT):
             "missing_projects": counts["missing_projects"],
             "fully_deleted_release_count": None,
             "input_sha256": {
-                "first_last_pairs.jsonl.gz": hashlib.sha256(
-                    pairs_file.read_bytes()
-                ).hexdigest(),
+                "first_last_pairs.jsonl.gz": content_sha256(pairs_file),
                 "first_last_counts.json": hashlib.sha256(
                     (data / "first_last_counts.json").read_bytes()
                 ).hexdigest(),
