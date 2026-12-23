@@ -148,8 +148,6 @@ Sources: github/advisory-database at `{source["pins"]["github"]}`, pypa/advisory
 
 The closest is [Classification reversals in vulnerability advisories]({study["article"]}) by Cemil Emre Yavas, Nancy R. Mead and Lei Chen (Computers & Security, [code and data]({study["source"]})). It follows the release each advisory first names as the fix, in npm and PyPI, and finds {study["later_affected"]} of {study["followed_releases"]:,} later listed as affected. I found it after the protocol here was fixed. All {earlier["pypi_cases"]} of its PyPI cases are among the changes in this repository. What this one adds is every other release that was out on the first day, the opposite direction, and the check against the published code.
 
-[depquiet](https://github.com/samuelrojas-dev/depquiet) by Samuel Rojas compares today's ranges with the fix commits, finds releases that are left out by mistake and sends corrections to GitHub. It asks which ranges are wrong now, not how they changed.
-
 Also related:
 
 {related}

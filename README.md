@@ -82,8 +82,6 @@ Sources: github/advisory-database at `2aa26424b391f0b77b978c3f34e23236e675d928`,
 
 The closest is [Classification reversals in vulnerability advisories](https://doi.org/10.1016/j.cose.2026.105277) by Cemil Emre Yavas, Nancy R. Mead and Lei Chen (Computers & Security, [code and data](https://github.com/cemildocuments/advisory-reversals)). It follows the release each advisory first names as the fix, in npm and PyPI, and finds 30 of 4,130 later listed as affected. I found it after the protocol here was fixed. All 13 of its PyPI cases are among the changes in this repository. What this one adds is every other release that was out on the first day, the opposite direction, and the check against the published code.
 
-[depquiet](https://github.com/samuelrojas-dev/depquiet) by Samuel Rojas compares today's ranges with the fix commits, finds releases that are left out by mistake and sends corrections to GitHub. It asks which ranges are wrong now, not how they changed.
-
 Also related:
 
 - [Characterizing and Modeling the GitHub Security Advisories Review Pipeline](https://arxiv.org/abs/2602.06009). How often and how fast GitHub reviews advisories. It doesn't look at edits to the affected versions after that.
