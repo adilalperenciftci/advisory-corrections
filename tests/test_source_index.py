@@ -1,15 +1,16 @@
-import json
 import hashlib
-from pathlib import Path
+import json
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class SourceIndexTest(unittest.TestCase):
     def test_pins_and_history_counts(self):
-        index = json.loads((ROOT / "data/source_index.json").read_text(encoding="utf-8"))
+        index = json.loads(
+            (ROOT / "data/source_index.json").read_text(encoding="utf-8")
+        )
         self.assertEqual(
             index["pins"],
             {
@@ -21,16 +22,17 @@ class SourceIndexTest(unittest.TestCase):
             index["history"],
             {"commits": 35708, "file_changes": 145180, "advisories": 38846},
         )
-        self.assertEqual(
-            index["pypi_at_pin"], {"advisories": 7111, "packages": 1609}
-        )
+        self.assertEqual(index["pypi_at_pin"], {"advisories": 7111, "packages": 1609})
         self.assertEqual(
             index["pypi_history"],
             {"revisions": 23975, "unique_blobs": 22434, "verified_blobs": 22434},
         )
         for name, expected in index["frozen_sha256"].items():
             with self.subTest(name=name):
-                self.assertEqual(hashlib.sha256((ROOT / "data" / name).read_bytes()).hexdigest(), expected)
+                self.assertEqual(
+                    hashlib.sha256((ROOT / "data" / name).read_bytes()).hexdigest(),
+                    expected,
+                )
 
 
 if __name__ == "__main__":

@@ -3,10 +3,9 @@ import gzip
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
-
+from pathlib import Path
 
 GITHUB = "2aa26424b391f0b77b978c3f34e23236e675d928"
 PYPA = "34d86a00a1325e2fd8686c5223100b085027bc21"
@@ -14,7 +13,9 @@ PYPA = "34d86a00a1325e2fd8686c5223100b085027bc21"
 
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 def json_line(value: object) -> bytes:
@@ -81,16 +82,19 @@ def prepare(raw: Path, snapshot: Path, scratch: Path) -> None:
                         blobs.add(blob)
     with (scratch / "blob_ids.txt").open("w", encoding="ascii") as out:
         out.writelines(f"{blob}\n" for blob in sorted(blobs))
-    write_json(scratch / "prepare.json", {
-        "history": {
-            "commits": commits,
-            "file_changes": changes,
-            "advisories": len(paths),
+    write_json(
+        scratch / "prepare.json",
+        {
+            "history": {
+                "commits": commits,
+                "file_changes": changes,
+                "advisories": len(paths),
+            },
+            "pypi_at_pin": {"advisories": len(ids), "packages": len(packages)},
+            "pypi_history": {"revisions": revisions, "unique_blobs": len(blobs)},
+            "raw_log_sha256": digest(raw),
         },
-        "pypi_at_pin": {"advisories": len(ids), "packages": len(packages)},
-        "pypi_history": {"revisions": revisions, "unique_blobs": len(blobs)},
-        "raw_log_sha256": digest(raw),
-    })
+    )
     print((scratch / "prepare.json").read_text(encoding="utf-8"), end="")
 
 
@@ -99,26 +103,40 @@ def fetch_blobs(source: Path, scratch: Path, log: Path) -> None:
     with log.open("w", encoding="utf-8") as output:
         for offset in range(0, len(ids), 5000):
             batch = scratch / f"batch-{offset // 5000:02}.txt"
-            batch.write_text("\n".join(ids[offset:offset + 5000]) + "\n", encoding="ascii")
+            batch.write_text(
+                "\n".join(ids[offset : offset + 5000]) + "\n", encoding="ascii"
+            )
             with batch.open("rb") as input_file:
                 subprocess.run(
                     [
-                        "git", "-C", str(source),
-                        "-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin",
-                        "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no",
-                        "--filter=blob:none", "--stdin",
+                        "git",
+                        "-C",
+                        str(source),
+                        "-c",
+                        "fetch.negotiationAlgorithm=noop",
+                        "fetch",
+                        "origin",
+                        "--no-tags",
+                        "--no-write-fetch-head",
+                        "--recurse-submodules=no",
+                        "--filter=blob:none",
+                        "--stdin",
                     ],
                     stdin=input_file,
                     stdout=output,
                     stderr=subprocess.STDOUT,
                     check=True,
                 )
-            output.write(f"batch {offset // 5000}: {len(ids[offset:offset + 5000])} ids\n")
+            output.write(
+                f"batch {offset // 5000}: {len(ids[offset : offset + 5000])} ids\n"
+            )
             output.flush()
 
 
 def freeze(source: Path, scratch: Path, destination: Path, pypa: Path) -> None:
-    subprocess.run(["git", "-C", str(pypa), "cat-file", "-e", PYPA + "^{commit}"], check=True)
+    subprocess.run(
+        ["git", "-C", str(pypa), "cat-file", "-e", PYPA + "^{commit}"], check=True
+    )
     destination.mkdir(parents=True, exist_ok=True)
     ids = (scratch / "blob_ids.txt").read_text(encoding="ascii").splitlines()
     with (scratch / "blob_ids.txt").open("rb") as input_file:
@@ -129,27 +147,33 @@ def freeze(source: Path, scratch: Path, destination: Path, pypa: Path) -> None:
             stdout=subprocess.PIPE,
             env=env,
         )
-        with (destination / "blobs.jsonl.gz").open("wb") as packed:
-            with gzip.GzipFile(filename="", fileobj=packed, mode="wb", mtime=0) as out:
-                for requested in ids:
-                    header = process.stdout.readline().decode("ascii").strip().split()
-                    if len(header) != 3 or header[0] != requested or header[1] != "blob":
-                        raise ValueError(f"missing or wrong blob: {requested}, {header}")
-                    size = int(header[2])
-                    data = process.stdout.read(size)
-                    if len(data) != size or process.stdout.read(1) != b"\n":
-                        raise ValueError(f"short blob: {requested}")
-                    actual = hashlib.sha1(b"blob " + str(size).encode() + b"\0" + data).hexdigest()
-                    if actual != requested:
-                        raise ValueError(f"blob hash mismatch: {requested}")
-                    out.write(json_line({"sha": requested, "advisory": json.loads(data)}))
+        with (
+            (destination / "blobs.jsonl.gz").open("wb") as packed,
+            gzip.GzipFile(filename="", fileobj=packed, mode="wb", mtime=0) as out,
+        ):
+            for requested in ids:
+                header = process.stdout.readline().decode("ascii").strip().split()
+                if len(header) != 3 or header[0] != requested or header[1] != "blob":
+                    raise ValueError(f"missing or wrong blob: {requested}, {header}")
+                size = int(header[2])
+                data = process.stdout.read(size)
+                if len(data) != size or process.stdout.read(1) != b"\n":
+                    raise ValueError(f"short blob: {requested}")
+                actual = hashlib.sha1(
+                    b"blob " + str(size).encode() + b"\0" + data
+                ).hexdigest()
+                if actual != requested:
+                    raise ValueError(f"blob hash mismatch: {requested}")
+                out.write(json_line({"sha": requested, "advisory": json.loads(data)}))
         if process.wait() != 0:
             raise RuntimeError("cat-file failed")
-    with (scratch / "events.jsonl").open("rb") as raw:
-        with (destination / "history_events.jsonl.gz").open("wb") as packed:
-            with gzip.GzipFile(filename="", fileobj=packed, mode="wb", mtime=0) as out:
-                for chunk in iter(lambda: raw.read(1024 * 1024), b""):
-                    out.write(chunk)
+    with (
+        (scratch / "events.jsonl").open("rb") as raw,
+        (destination / "history_events.jsonl.gz").open("wb") as packed,
+        gzip.GzipFile(filename="", fileobj=packed, mode="wb", mtime=0) as out,
+    ):
+        for chunk in iter(lambda: raw.read(1024 * 1024), b""):
+            out.write(chunk)
     index = json.loads((scratch / "prepare.json").read_text(encoding="utf-8"))
     index["pins"] = {"github": GITHUB, "pypa": PYPA}
     index["pypi_history"]["verified_blobs"] = len(ids)

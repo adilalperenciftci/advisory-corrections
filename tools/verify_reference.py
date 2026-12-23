@@ -1,11 +1,10 @@
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from tools.compare_snapshots import compare
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,7 +32,9 @@ def verify() -> dict:
     if reference != independent:
         raise ValueError(result)
     path = ROOT / "data/reference_counts.json"
-    path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(result, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+    )
     return result
 
 

@@ -1,8 +1,8 @@
 import argparse
-from pathlib import Path, PurePosixPath, PureWindowsPath
 import subprocess
 import tarfile
 import tempfile
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 
 def materialize(source: Path, ref: str, destination: Path) -> None:

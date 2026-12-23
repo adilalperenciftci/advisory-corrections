@@ -16,11 +16,19 @@ def signature(advisory: dict) -> tuple[tuple[str, str, str], ...]:
             for event in item["events"]:
                 kind, version = next(iter(event.items()))
                 events.append((kind, "0" if version in ("0", "0.0.0") else version))
-            if upper and not any(kind in ("fixed", "last_affected") for kind, _ in events):
+            if upper and not any(
+                kind in ("fixed", "last_affected") for kind, _ in events
+            ):
                 events.append(("last_known", upper.replace(" ", "")))
             parts.add((ecosystem, name, json.dumps(events, separators=(",", ":"))))
         for version in affected.get("versions") or []:
-            parts.add((ecosystem, name, json.dumps([["version", version]], separators=(",", ":"))))
+            parts.add(
+                (
+                    ecosystem,
+                    name,
+                    json.dumps([["version", version]], separators=(",", ":")),
+                )
+            )
     return tuple(sorted(parts))
 
 
